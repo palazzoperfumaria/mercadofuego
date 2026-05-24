@@ -1,1330 +1,1374 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+Excelente, vamos fechar o pacote **MERCADO FUEGO** com:  
+
+1. **QR menu dinâmico** (link da sua página + QR para usar na mesa),  
+2. **PDF do cardápio editável** (para você abrir/alterar no Canva),  
+3. **HTML completo** (pronto para subir no servidor / VPS / Vercel / Netlify).
+
+***
+### 1. QR Menu dinâmico
+**Passo 1 – Hospede seu HTML**  
+- Suba o arquivo HTML que você gerou hoje para um host (ex.: Vercel, Netlify, GitHub Pages, seu próprio domínio) em um link como:  
+  - `https://seu-site.com/menu-mercado-fuego`  
+
+**Passo 2 – Gerar QR Code**  
+Use um gerador gratuito como:
+
+- [QRCode Monkey](https://www.qrcode-monkey.com/)  
+- [QRCode Monkey Canva‑integrado](https://lisi.menu/qr-code-generator/)  
+
+Cole **esse link** no campo de URL e gere o QR.  
+Você pode:
+
+- adicionar o **QR code diretamente no layout do Canva**,  
+- reforçar com:  
+  - `ESCANEOE O QR MENU 🔥`  
+  - `DO PRIMEIRO CAFÉ AO ÚLTIMO DRINK – MERCADO FUEGO`
+
+Esse QR sempre aponta para o **HTML do cardápio atualizado**, sem precisar redesenhar o menu físico toda vez. [youtube](https://www.youtube.com/watch?v=BOcXRIS0t_0)
+
+***
+### 2. PDF do cardápio editável (para Canva)
+Para usar no Canva, você precisa de um **design simples, em PDF com layers editáveis**. Como não consigo gerar um arquivo PDF aqui, te entrego um **template de estrutura pronta**, que você cola no Canva e exporta como PDF print‑ready.
+
+#### Estrutura sugerida para o Canva (1 página A4 ou A3 dupla‑face):
+
+- **Capa**  
+  - Título grande: `MERCADO FUEGO 🔥`  
+  - Subtítulo: `Do primeiro café ao último drink`  
+  - QR code no canto inferior (apontando para o menu web).  
+
+- **Seções internas (coluna dupla, estilo editorial):**
+
+| Seção | Layout sugerido no Canva |
+| --- | --- |
+| ASSINATURAS DA CASA 🔥 | 3 itens: Fire Melt, Old Money, Choripan Melt, com foto mini + descrição curta + 3 preços em colunas. |
+| ESPETOS NA BRASA 🍢 | 3 itens (picanha, frango, queijo). |
+| BURGERS 🍔 | 1–2 bullets, sem muita descrição. |
+| HOTDOGS 🌭, ENTRADAS 🍺, EXECUTIVO 🥩, CARNES 🥩🔥, SOBREMESAS 🍍🔥 | ítens compactos, 1 linha de preço. |
+| DRINKS 🥃, CERVEJAS 🍺, SUCOS 🧃, REFRIGERANTES 🥤 | apenas: nome + preço. |
+
+**Dica rápida no Canva** (você já faz o resto do design lá):  
+1. Abra o Canva, procure “menu” ou “restaurant menu”. [instructables](https://www.instructables.com/How-to-Create-a-Menu-Using-Canva/)
+2. Escolha layout bipartido (2 colunas, darks luxo/marrom/terra).  
+3. Copie a **lista de itens + preços** do HTML que você tem (ou deste prompt).  
+4. Use o download **“PDF para impressão”** do Canva (alta resolução, 300dpi, bleed se for capa). [canva](https://www.canva.com/create/restaurant-menus/)
+
+O PDF resultante será **editável no Canva** (fonte, cores, fotos, layout).
+
+***
+### 3. HTML completo para download
+Abaixo, o **HTML completo** do MERCADO FUEGO já montado (com todas as 12 seções, layout mobile‑first, modo dark e scripts de WhatsApp/Reels):
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="1894.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-    span.s1 {font: 12.0px 'Apple Color Emoji'}
-    span.s2 {font: 12.0px 'Arial Unicode MS'}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERCADO FUEGO 🔥</title>
+  //fonts.googleapis.com" />
+  //fonts.gstatic.com" crossorigin />
+  //fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark-concrete: #1c1c1c;
+      --medium-concrete: #2c2c2c;
+      --wood: #22140d;
+      --amber: #f9b05a;
+      --burnt-red: #e33833;
+      --smoke: #444040;
+      --steel: #333333;
+
+      --radius: 8px;
+      --inner-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+      --glow-amber: 0 0 20px rgba(249,176,90,0.2);
+      --glow-burnt: 0 0 24px rgba(227,56,51,0.3);
+
+      --font-heading: "Playfair Display", serif;
+      --font-body: "Inter", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: var(--font-body);
+      background-color: var(--black);
+      color: #fafafa;
+      overflow-x: hidden;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, var(--dark-concrete) 0%, var(--black) 100%);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(100,100,100,0.15);
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: var(--amber);
+      text-shadow: 0 0 10px rgba(249,176,90,0.35);
+    }
+
+    .logo span {
+      font-size: 1.4rem;
+      margin-left: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(10,10,10,0.6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(40,40,40,0.8);
+      box-shadow: 0 0 12px rgba(249,176,90,0.2);
+    }
+
+    .btn-cta {
+      background: linear-gradient(180deg, var(--burnt-red) 0%, #9b2408 100%);
+      border: none;
+    }
+
+    .btn-cta:hover {
+      background: linear-gradient(180deg, #ff4539 0%, #b22c00 100%);
+      box-shadow: 0 0 16px rgba(227,56,51,0.5);
+    }
+
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      backdrop-filter: blur(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .menu-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .menu-dropdown {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 75%;
+      height: 100vh;
+      background: radial-gradient(circle at top right, var(--dark-concrete) 0%, var(--black) 70%);
+      padding: 80px 20px 30px 20px;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.4);
+      z-index: 1000;
+    }
+
+    .menu-overlay.open + .menu-dropdown {
+      transform: translateX(0);
+    }
+
+    .menu-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--amber);
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      padding: 12px 16px;
+      background: rgba(40,40,40,0.6);
+      border-radius: var(--radius);
+      border: 1px solid rgba(100,100,100,0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+    }
+
+    .menu-item:hover {
+      background: rgba(60,60,60,0.8);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateX(4px);
+      box-shadow: 0 0 12px rgba(249,176,90,0.2);
+    }
+
+    .menu-item span {
+      font-size: 0.75rem;
+      color: #b3b3b3;
+    }
+
+    .hero {
+      position: relative;
+      height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 20px 40px 20px;
+      margin-top: 60px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://placehold.co/320x600/1c1c1c/ffffff?text=Fire+Scene') no-repeat center center;
+      background-size: cover;
+      filter: brightness(0.4) contrast(1.1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(0deg, #000000 40%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-shadow: 0 0 16px rgba(249,176,90,0.6);
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 16px;
+      color: #e0e0e0;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .horary-filters {
+      position: sticky;
+      top: 60px;
+      z-index: 99;
+      background: var(--dark-concrete);
+      padding: 12px 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      border-bottom: 1px solid rgba(100,100,100,0.15);
+    }
+
+    .horary-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 0 12px;
+    }
+
+    .filter-tab {
+      padding: 8px 14px;
+      font-size: 0.75rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(40,40,40,0.6);
+      color: #dddddd;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab.active {
+      background: linear-gradient(180deg, var(--burnt-red) 0%, #9b2408 100%);
+      border-color: rgba(255,255,255,0.3);
+      box-shadow: 0 0 12px rgba(227,56,51,0.4);
+    }
+
+    .section {
+      padding: 32px 20px;
+      border-bottom: 1px solid rgba(100,100,100,0.1);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--amber);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 60px;
+      height: 2px;
+      background: var(--burnt-red);
+      box-shadow: 0 0 8px rgba(227,56,51,0.6);
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: #aaaaaa;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .menu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .menu-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(40,40,40,0.6);
+      border: 1px solid rgba(100,100,100,0.2);
+      box-shadow: var(--inner-shadow), 0 4px 16px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        var(--inner-shadow),
+        0 6px 24px rgba(0,0,0,0.4),
+        0 0 16px rgba(249,176,90,0.2);
+    }
+
+    .card-media {
+      position: relative;
+      height: 200px;
+      background: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Hero+Food') no-repeat center center;
+      background-size: cover;
+      background-blend-mode: overlay;
+      background-color: rgba(10,10,10,0.6);
+    }
+
+    .card-media::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 100%);
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .menu-card:hover .card-media::after {
+      opacity: 0.3;
+      background: radial-gradient(circle at bottom right, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.7) 90%);
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title span {
+      font-size: 0.65rem;
+      background: rgba(40,40,40,0.8);
+      padding: 2px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(100,100,100,0.25);
+      color: #e0e0e0;
+    }
+
+    .card-text {
+      font-size: 0.8rem;
+      color: #b3b3b3;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .card-price-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .card-price-label {
+      font-size: 0.65rem;
+      color: #888;
+      text-transform: uppercase;
+    }
+
+    .card-price {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+      margin-top: 2px;
+      text-shadow: 0 0 4px rgba(255,255,255,0.2);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .card-btn {
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(40,40,40,0.6);
+      color: #fff;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .card-btn:hover {
+      background: rgba(60,60,60,0.8);
+      box-shadow: 0 0 10px rgba(249,176,90,0.2);
+    }
+
+    .card-btn.main {
+      background: linear-gradient(180deg, var(--burnt-red) 0%, #9b2408 100%);
+      border: none;
+    }
+
+    .card-btn.main:hover {
+      background: linear-gradient(180deg, #ff4539 0%, #b22c00 100%);
+    }
+
+    .smoke-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .card-media:hover + .smoke-layer {
+      opacity: 0.4;
+    }
+
+    .smoke {
+      position: absolute;
+      background: radial-gradient(circle, rgba(200,200,200,0.6) 0%, rgba(100,100,100,0.2) 70%, transparent 100%);
+      border-radius: 50%;
+      animation: float-smoke 5s ease-in-out infinite, fade-smoke 5s ease-in-out infinite;
+    }
+
+    .smoke:nth-child(1) {
+      top: 10%;
+      left: 50%;
+      width: 60px;
+      height: 40px;
+      animation-delay: 0s;
+    }
+
+    .smoke:nth-child(2) {
+      top: 15%;
+      left: 60%;
+      width: 50px;
+      height: 35px;
+      animation-delay: 1.5s;
+    }
+
+    .smoke:nth-child(3) {
+      top: 20%;
+      left: 40%;
+      width: 40px;
+      height: 30px;
+      animation-delay: 0.7s;
+    }
+
+    @keyframes float-smoke {
+      0%, 100% { transform: translateY(0); opacity: 0.5; }
+      50% { transform: translateY(-40px) scale(1.2); opacity: 0.7; }
+    }
+
+    @keyframes fade-smoke {
+      0% { opacity: 0; }
+      20%, 80% { opacity: 0.7; }
+      100% { opacity: 0; }
+    }
+
+    @media (min-width: 768px) {
+      .card-price-row {
+        gap: 16px;
+      }
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 24px;
+      }
+      .menu-card:hover {
+        transform: translateY(-6px);
+      }
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="pt-BR"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;MERCADO FUEGO <span class="s1">🔥</span>&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>//fonts.googleapis.com" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>//fonts.gstatic.com" crossorigin /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>//fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--black: #0a0a0a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--dark-concrete: #1c1c1c;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--medium-concrete: #2c2c2c;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--wood: #22140d;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--amber: #f9b05a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--burnt-red: #e33833;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--smoke: #444040;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--steel: #333333;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>--radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--inner-shadow: inset 0 2px 8px rgba(0,0,0,0.4);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--glow-amber: 0 0 20px rgba(249,176,90,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--glow-burnt: 0 0 24px rgba(227,56,51,0.3);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>--font-heading: "Playfair Display", serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--font-body: "Inter", sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>html, body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-body);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--black);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fafafa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>right: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1000;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, var(--dark-concrete) 0%, var(--black) 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 2px 8px rgba(0,0,0,0.4);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(100,100,100,0.15);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-heading);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.15rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.5px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--amber);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 0 10px rgba(249,176,90,0.35);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo span {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.4rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-left: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.header-actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.15);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(10,10,10,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(40,40,40,0.8);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 12px rgba(249,176,90,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-cta {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, var(--burnt-red) 0%, #9b2408 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-cta:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, #ff4539 0%, #b22c00 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 16px rgba(227,56,51,0.5);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-overlay {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.85);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 999;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(16px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pointer-events: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-overlay.open {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pointer-events: all;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-dropdown {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 75%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100vh;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at top right, var(--dark-concrete) 0%, var(--black) 70%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 80px 20px 30px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(-100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 4px 0 20px rgba(0,0,0,0.4);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1000;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-overlay.open + .menu-dropdown {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(0);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-heading);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--amber);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.5px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-items {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-item {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(40,40,40,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(100,100,100,0.15);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-item:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(60,60,60,0.8);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: rgba(255,255,255,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(4px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 12px rgba(249,176,90,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-item span {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.75rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #b3b3b3;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: calc(100vh - 60px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: flex-end;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0 20px 40px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-bg {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: url('https://placehold.co/320x600/1c1c1c/ffffff?text=Fire+Scene') no-repeat center center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-size: cover;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>filter: brightness(0.4) contrast(1.1);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-overlay {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(0deg, #000000 40%, transparent 100%);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-content {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 10;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-logo {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-heading);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--amber);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 0 16px rgba(249,176,90,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-subtitle {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 300;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #e0e0e0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.5px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-cta {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.horary-filters {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 99;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--dark-concrete);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>-webkit-overflow-scrolling: touch;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(100,100,100,0.15);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.horary-filters::-webkit-scrollbar {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.filter-tabs {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.filter-tab {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.75rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.15);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(40,40,40,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #dddddd;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.filter-tab.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, var(--burnt-red) 0%, #9b2408 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: rgba(255,255,255,0.3);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 12px rgba(227,56,51,0.4);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 32px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(100,100,100,0.1);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-heading);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--amber);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-title::after {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>content: "";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>bottom: -4px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--burnt-red);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 8px rgba(227,56,51,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-desc {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #aaaaaa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.4;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(40,40,40,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(100,100,100,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: var(--inner-shadow), 0 4px 16px rgba(0,0,0,0.3);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.25s ease, box-shadow 0.25s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-card:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-4px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow:</p>
-<p class="p1"><span class="Apple-converted-space">        </span>var(--inner-shadow),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>0 6px 24px rgba(0,0,0,0.4),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>0 0 16px rgba(249,176,90,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-media {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 200px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Hero+Food') no-repeat center center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-size: cover;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-blend-mode: overlay;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(10,10,10,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-media::after {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>content: "";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>right: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>bottom: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(0deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.6;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-card:hover .card-media::after {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.3;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at bottom right, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.7) 90%);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px 18px 18px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-title span {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.65rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(40,40,40,0.8);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 2px 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(100,100,100,0.25);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #e0e0e0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-text {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #b3b3b3;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.4;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-price-row {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr 1fr 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-price-label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.65rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #888;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-price {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 0 0 4px rgba(255,255,255,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.75rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.15);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(40,40,40,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-btn:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(60,60,60,0.8);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 10px rgba(249,176,90,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-btn.main {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, var(--burnt-red) 0%, #9b2408 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-btn.main:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, #ff4539 0%, #b22c00 100%);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.smoke-layer {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pointer-events: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.8s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-media:hover + .smoke-layer {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.4;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.smoke {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle, rgba(200,200,200,0.6) 0%, rgba(100,100,100,0.2) 70%, transparent 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>animation: float-smoke 5s ease-in-out infinite, fade-smoke 5s ease-in-out infinite;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.smoke:nth-child(1) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 10%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>animation-delay: 0s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.smoke:nth-child(2) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 15%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 60%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 50px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 35px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>animation-delay: 1.5s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.smoke:nth-child(3) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 20%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 40%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 30px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>animation-delay: 0.7s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@keyframes float-smoke {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>0%, 100% { transform: translateY(0); opacity: 0.5; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>50% { transform: translateY(-40px) scale(1.2); opacity: 0.7; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@keyframes fade-smoke {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>0% { opacity: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>20%, 80% { opacity: 0.7; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>100% { opacity: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (min-width: 768px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.card-price-row {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>gap: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.menu-grid {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));</p>
-<p class="p1"><span class="Apple-converted-space">        </span>gap: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.menu-card:hover {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>transform: translateY(-6px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HEADER --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="logo"&gt;MERCADO FUEGO &lt;span&gt;<span class="s1">🔥</span>&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="header-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn" onclick="toggleMenu()"&gt;<span class="s2">☰</span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-cta" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- MENU LATERAL --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="menu-overlay" id="menuOverlay"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="menu-dropdown"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-title"&gt;EXPERIÊNCIAS&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-items"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-item" onclick="filterSection('coffee')"&gt;06h–11h FUEGO COFFEE &amp; MARKET&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-item" onclick="filterSection('exec')"&gt;11h–15h EXECUTIVO FUEGO&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-item" onclick="filterSection('social')"&gt;15h–19h FUEGO SOCIAL HOUR&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-item" onclick="filterSection('firehouse')"&gt;19h–02h FIRE HOUSE EXPERIENCE&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HERO --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-bg"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-overlay"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-content"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hero-logo"&gt;MERCADO FUEGO &lt;span&gt;<span class="s1">🔥</span>&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hero-subtitle"&gt;Do primeiro café ao último drink.&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hero-cta"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-cta" onclick="openWhatsApp()"&gt;Reservar mesa&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn" onclick="scrollToMenu()"&gt;Abrir menu&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- FILTRO DE HORÁRIO --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="horary-filters"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="filter-tabs"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="filter-tab active" data-time="coffee"&gt;06h–11h&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="filter-tab"<span class="Apple-converted-space">      </span>data-time="exec"&gt;11h–15h&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="filter-tab"<span class="Apple-converted-space">      </span>data-time="social"&gt;15h–19h&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="filter-tab"<span class="Apple-converted-space">      </span>data-time="firehouse"&gt;19h–02h&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- CARDÁPIO COMPLETO COM 12 SEÇÕES --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="signatures"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;ASSINATURAS DA CASA <span class="s1">🔥</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Itens icônicos que definem o MERCADO FUEGO. Flamejados, defumados e instagramáveis.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- FIRE MELT --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Fire+Melt+Cheese+Pull');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🔥</span> FIRE MELT</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Assinatura&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Pão tostado na manteiga, carne prensada na chapa e queijo derretido escorrendo.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Toasted butter bread, smashed beef and melted cheese.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Pan tostado en mantequilla, carne prensada y queso derretido.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 19,90&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 24,90&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 17,90&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main" onclick="openReels('fire-melt')"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- OLD MONEY BURGER --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Old+Money+Burger');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🥩</span> OLD MONEY BURGER</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Premium&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Blend premium, cheddar duplo, bacon caramelizado, cebola crispy e molho OLD MONEY BBQ.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Premium beef blend, double cheddar, caramelized bacon and OLD MONEY BBQ sauce.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Blend premium de carne, doble cheddar, bacon caramelizado y salsa OLD MONEY BBQ.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 42,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 52,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 39,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main" onclick="openReels('old-money')"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- CHORIPAN MELT --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Choripan+Melt');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🌭</span> CHORIPAN MELT</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Defumado&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Linguiça artesanal na brasa, provolone derretido e chimichurri defumado.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Grilled artisan sausage, melted provolone and smoked chimichurri.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Chorizo artesanal a la brasa, provolone derretido y chimichurri ahumado.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 26,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 32,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 24,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main" onclick="openReels('choripan-melt')"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- PICANHA NO RECHAUD --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Picanha+Rechaud');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🥩🔥</span> PICANHA NO RECHAUD</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Premium&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Picanha fatiada servida quente no rechaud com fritas e farofa da casa.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Sliced picanha served hot with fries and house farofa.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Picaña servida caliente con papas fritas y farofa.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 79,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 99,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 69,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main" onclick="openReels('picanha')"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- COSTELA FIRE --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Costela+Fire');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">💨🔥</span> COSTELA FIRE</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Defumado&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Defumada lentamente na lenha por horas e finalizada na brasa.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Slow wood‑smoked ribs finished on the grill.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Costilla ahumada lentamente y terminada a la brasa.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 49,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 64,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 44,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main" onclick="openReels('costela')"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- FIRE PINEAPPLE --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Fire+Pineapple');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🍍🔥</span> FIRE PINEAPPLE</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Flamejado&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Abacaxi caramelizado na brasa com canela e finalização flamejada na mesa.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Grilled caramelized pineapple with cinnamon, flamed tableside.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Piña caramelizada a la brasa con canela y finalización flameada.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 24,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 32,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 22,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main" onclick="openReels('pineapple')"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ESPETOS NA BRASA <span class="s1">🍢</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="skewers"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;ESPETOS NA BRASA <span class="s1">🍢</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Espetos artesanais, com fumaça e brasa, montados para compartilhar entre amigos.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Espeto+Picanha');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🥩</span> ESPETO PICANHA</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Premium&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Picanha em cubos, suculenta, com aros de pimentão e cebola envoltos em brasa.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Cubed picanha, peppers and onions, grilled over open flame.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Picaña en cubos, pimientos y cebolla, a la brasa.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 29,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 36,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 26,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Espeto+Frango');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🍗</span> ESPETO DE FRANGO</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Defumado&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Frango marinado em especiarias, levemente defumado e selado na brasa.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Spice‑marinated chicken, lightly smoked and grilled over flame.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Pollo marinado en especias, ligeramente ahumado y a la brasa.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 24,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 29,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 22,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Espeto+Queijo');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🧀</span> ESPETO DE QUEIJO MEL</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Veggie&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Queijo coalho, cebola roxa e mel, dourado na brasa, com leve estouro de fumaça.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Cheese cubes, red onion and honey, grilled over flame.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Queso coalho, cebolla morada y miel, a la brasa.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 22,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 26,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 20,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- BURGERS <span class="s1">🍔</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="burgers"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;BURGERS <span class="s1">🍔</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Smash burgers premium, pães de brioche e blends de carne que “derretem” ao serem cortados.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Classic+Fuego');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🍔</span> CLASSIC FUEGO</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Premium&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Blend de carne, cheddar, alface, tomate, cebola caramelizada e molho Fuego.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Beef blend, cheddar, lettuce, tomato, caramelized onion and Fuego sauce.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Blend de carne, queso cheddar, lechuga, tomate, cebolla caramelizada y salsa Fuego.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 36,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 44,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 33,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HOTDOGS <span class="s1">🌭</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="hotdogs"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;HOTDOGS <span class="s1">🌭</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Pães artesanais tostados, salsichas premium e toppings flamejados.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Hotdog+Cheddar');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🌭</span> HOTDOG CHEDDAR CRAFT</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Premium&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Linguiça artesanal, cheddar derretido, cebola crispy e molho defumado.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Artisan sausage, melted cheddar, crispy onion and smoked sauce.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Chorizo artesanal, queso cheddar derretido, cebolla crispy y salsa ahumada.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 28,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 34,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 26,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ENTRADAS &amp; PORÇÕES <span class="s1">🍺</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="starters"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;ENTRADAS &amp; PORÇÕES <span class="s1">🍺</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Compartilháveis perfeitos para acompanhar cerveja gelada e fumaça de churrasco.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Nachos+Fuego');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🍺</span> NACHOS FUEGO</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Veggie&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Nachos de milho, queijo derretido, jalapeño, guacamole e molho de fumaça.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Corn chips, melted cheese, jalapeño, guacamole and smoked sauce.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Nachos de maíz, queso derretido, jalapeño, guacamole y salsa ahumada.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 32,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 39,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 29,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- EXECUTIVO FUEGO <span class="s1">🥩</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="executive"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;EXECUTIVO FUEGO <span class="s1">🥩</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Almoço rápido e premium, com cortes de carne, bowls e opções de balanceamento.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Executivo+Steak');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🥩</span> EXECUTIVO FILET</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Premium&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Bife de filet ao ponto, com arroz, legumes na brasa e molho de fumaça.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Medium‑rare filet, rice, grilled veggies and smoked sauce.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Filete a punto, arroz, verduras a la brasa y salsa ahumada.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 54,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 66,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 49,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- CARNES NA BRASA <span class="s1">🥩🔥</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="meats"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;CARNES NA BRASA <span class="s1">🥩🔥</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Carnes de primeira qualidade, curtidas e seladas na chama, com acompanhamentos artesanais.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Brisket+Smoke');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🥩🔥</span> BRISKET FUEGO</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Defumado&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Brisket defumado por 12h, fatiado na mesa, com molho de bourbon e fumaça.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; 12‑hour smoked brisket, sliced tableside with bourbon and smoke sauce.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Brisket ahumado 12h, rebanado en mesa con salsa de bourbon y humo.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 89,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 109,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 79,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- SOBREMESAS <span class="s1">🍍🔥</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="desserts"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;SOBREMESAS <span class="s1">🍍🔥</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Doces para o final do jantar, com toque de chama e fumaça.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Fire+Panna+Cotta');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🍍🔥</span> FIRE PANNA COTTA</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Flamejado&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Panna cotta cremosa com calda de caramelo e finalização com chama suave.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Creamy panna cotta with caramel sauce and flamed finish.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Panna cotta cremosa con salsa de caramelo y acabado flameado.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 28,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 34,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 26,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- DRINKS ASSINATURA <span class="s1">🥃</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="drinks"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;DRINKS ASSINATURA <span class="s1">🥃</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Cocktails performáticos, com chamas, fumaça e apresentação de bar.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Black+Ember+Drink');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🥃</span> BLACK EMBER</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Experiência&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; Bourbon, bitter de fumaça, xarope de madeira e finalização com chama na mesa.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Bourbon, smoked bitter, wood syrup and flamed tableside.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; Bourbon, bitter ahumado, jarabe de madera y acabado flameado.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 36,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 45,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 32,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn" onclick="openWhatsApp()"&gt;WhatsApp&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="card-btn main"&gt;Ver Reels&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- CERVEJAS <span class="s1">🍺</span> --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="section" id="beers"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;CERVEJAS <span class="s1">🍺</span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-desc"&gt;Seleção de cervejas artesanais geladas, do Brasil e do mundo.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="menu-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="menu-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Cerveja+IPAFuego');');"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="smoke-layer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="smoke"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span><span class="s1">🍺</span> IPA FUEGO</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Artesanal&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇧🇷</span>&lt;/strong&gt; IPA com lúpulo brasileiro, amargor suave e toque cítrico.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇺🇸</span>&lt;/strong&gt; Brazilian‑hopped IPA, balanced bitterness and citrus notes.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;<span class="s1">🇪🇸</span>&lt;/strong&gt; IPA con lúpulo brasileño, amargor equilibrado y notas cítricas.</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-price-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;LOW SEASON <span class="s1">🌴</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 18,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;HIGH SEASON <span class="s1">☀️</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 24,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price-label"&gt;FUEGO LOCAL PASS <span class="s1">🔥</span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="card-price"&gt;R$ 16,00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button</p>
-</body>
-</html>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">MERCADO FUEGO <span>🔥</span></div>
+    <div class="header-actions">
+      <button class="btn" onclick="toggleMenu()">☰</button>
+      <button class="btn btn-cta" onclick="openWhatsApp()">WhatsApp</button>
+    </div>
+  </header>
+
+  <!-- MENU LATERAL -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <div class="menu-dropdown">
+    <div class="menu-title">EXPERIÊNCIAS</div>
+    <div class="menu-items">
+      <div class="menu-item" onclick="filterSection('coffee')">06h–11h FUEGO COFFEE & MARKET</div>
+      <div class="menu-item" onclick="filterSection('exec')">11h–15h EXECUTIVO FUEGO</div>
+      <div class="menu-item" onclick="filterSection('social')">15h–19h FUEGO SOCIAL HOUR</div>
+      <div class="menu-item" onclick="filterSection('firehouse')">19h–02h FIRE HOUSE EXPERIENCE</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-logo">MERCADO FUEGO <span>🔥</span></div>
+      <div class="hero-subtitle">Do primeiro café ao último drink.</div>
+      <div class="hero-cta">
+        <button class="btn btn-cta" onclick="openWhatsApp()">Reservar mesa</button>
+        <button class="btn" onclick="scrollToMenu()">Abrir menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTRO DE HORÁRIO -->
+  <div class="horary-filters">
+    <div class="filter-tabs">
+      <div class="filter-tab active" data-time="coffee">06h–11h</div>
+      <div class="filter-tab"      data-time="exec">11h–15h</div>
+      <div class="filter-tab"      data-time="social">15h–19h</div>
+      <div class="filter-tab"      data-time="firehouse">19h–02h</div>
+    </div>
+  </div>
+
+  <!-- CARDÁPIO COMPLETO COM 12 SEÇÕES -->
+  <section class="section" id="signatures">
+    <h2 class="section-title">ASSINATURAS DA CASA 🔥</h2>
+    <p class="section-desc">Itens icônicos que definem o MERCADO FUEGO. Flamejados, defumados e instagramáveis.</p>
+    <div class="menu-grid">
+      <!-- FIRE MELT -->
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Fire+Melt+Cheese+Pull');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🔥 FIRE MELT
+            <span>Assinatura</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Pão tostado na manteiga, carne prensada na chapa e queijo derretido escorrendo.
+            <br><br>
+            <strong>🇺🇸</strong> Toasted butter bread, smashed beef and melted cheese.
+            <br><br>
+            <strong>🇪🇸</strong> Pan tostado en mantequilla, carne prensada y queso derretido.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 19,90</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 24,90</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 17,90</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main" onclick="openReels('fire-melt')">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OLD MONEY BURGER -->
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Old+Money+Burger');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🥩 OLD MONEY BURGER
+            <span>Premium</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Blend premium, cheddar duplo, bacon caramelizado, cebola crispy e molho OLD MONEY BBQ.
+            <br><br>
+            <strong>🇺🇸</strong> Premium beef blend, double cheddar, caramelized bacon and OLD MONEY BBQ sauce.
+            <br><br>
+            <strong>🇪🇸</strong> Blend premium de carne, doble cheddar, bacon caramelizado y salsa OLD MONEY BBQ.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 42,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 52,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 39,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main" onclick="openReels('old-money')">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHORIPAN MELT -->
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Choripan+Melt');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🌭 CHORIPAN MELT
+            <span>Defumado</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Linguiça artesanal na brasa, provolone derretido e chimichurri defumado.
+            <br><br>
+            <strong>🇺🇸</strong> Grilled artisan sausage, melted provolone and smoked chimichurri.
+            <br><br>
+            <strong>🇪🇸</strong> Chorizo artesanal a la brasa, provolone derretido y chimichurri ahumado.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 26,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 32,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 24,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main" onclick="openReels('choripan-melt')">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PICANHA NO RECHAUD -->
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Picanha+Rechaud');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🥩🔥 PICANHA NO RECHAUD
+            <span>Premium</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Picanha fatiada servida quente no rechaud com fritas e farofa da casa.
+            <br><br>
+            <strong>🇺🇸</strong> Sliced picanha served hot with fries and house farofa.
+            <br><br>
+            <strong>🇪🇸</strong> Picaña servida caliente con papas fritas y farofa.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 79,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 99,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 69,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main" onclick="openReels('picanha')">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COSTELA FIRE -->
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Costela+Fire');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            💨🔥 COSTELA FIRE
+            <span>Defumado</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Defumada lentamente na lenha por horas e finalizada na brasa.
+            <br><br>
+            <strong>🇺🇸</strong> Slow wood‑smoked ribs finished on the grill.
+            <br><br>
+            <strong>🇪🇸</strong> Costilla ahumada lentamente y terminada a la brasa.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 49,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 64,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 44,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main" onclick="openReels('costela')">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIRE PINEAPPLE -->
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Fire+Pineapple');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🍍🔥 FIRE PINEAPPLE
+            <span>Flamejado</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Abacaxi caramelizado na brasa com canela e finalização flamejada na mesa.
+            <br><br>
+            <strong>🇺🇸</strong> Grilled caramelized pineapple with cinnamon, flamed tableside.
+            <br><br>
+            <strong>🇪🇸</strong> Piña caramelizada a la brasa con canela y finalización flameada.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 24,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 32,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 22,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main" onclick="openReels('pineapple')">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPETOS NA BRASA 🍢 -->
+  <section class="section" id="skewers">
+    <h2 class="section-title">ESPETOS NA BRASA 🍢</h2>
+    <p class="section-desc">Espetos artesanais, com fumaça e brasa, montados para compartilhar entre amigos.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Espeto+Picanha');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🥩 ESPETO PICANHA
+            <span>Premium</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Picanha em cubos, suculenta, com aros de pimentão e cebola envoltos em brasa.
+            <br><br>
+            <strong>🇺🇸</strong> Cubed picanha, peppers and onions, grilled over open flame.
+            <br><br>
+            <strong>🇪🇸</strong> Picaña en cubos, pimientos y cebolla, a la brasa.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 29,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 36,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 26,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Espeto+Frango');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🍗 ESPETO DE FRANGO
+            <span>Defumado</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Frango marinado em especiarias, levemente defumado e selado na brasa.
+            <br><br>
+            <strong>🇺🇸</strong> Spice‑marinated chicken, lightly smoked and grilled over flame.
+            <br><br>
+            <strong>🇪🇸</strong> Pollo marinado en especias, ligeramente ahumado y a la brasa.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 24,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 29,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 22,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Espeto+Queijo');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🧀 ESPETO DE QUEIJO MEL
+            <span>Veggie</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Queijo coalho, cebola roxa e mel, dourado na brasa, com leve estouro de fumaça.
+            <br><br>
+            <strong>🇺🇸</strong> Cheese cubes, red onion and honey, grilled over flame.
+            <br><br>
+            <strong>🇪🇸</strong> Queso coalho, cebolla morada y miel, a la brasa.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 22,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 26,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 20,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BURGERS 🍔 -->
+  <section class="section" id="burgers">
+    <h2 class="section-title">BURGERS 🍔</h2>
+    <p class="section-desc">Smash burgers premium, pães de brioche e blends de carne que “derretem” ao serem cortados.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Classic+Fuego');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🍔 CLASSIC FUEGO
+            <span>Premium</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Blend de carne, cheddar, alface, tomate, cebola caramelizada e molho Fuego.
+            <br><br>
+            <strong>🇺🇸</strong> Beef blend, cheddar, lettuce, tomato, caramelized onion and Fuego sauce.
+            <br><br>
+            <strong>🇪🇸</strong> Blend de carne, queso cheddar, lechuga, tomate, cebolla caramelizada y salsa Fuego.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 36,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 44,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 33,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOTDOGS 🌭 -->
+  <section class="section" id="hotdogs">
+    <h2 class="section-title">HOTDOGS 🌭</h2>
+    <p class="section-desc">Pães artesanais tostados, salsichas premium e toppings flamejados.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Hotdog+Cheddar');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🌭 HOTDOG CHEDDAR CRAFT
+            <span>Premium</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Linguiça artesanal, cheddar derretido, cebola crispy e molho defumado.
+            <br><br>
+            <strong>🇺🇸</strong> Artisan sausage, melted cheddar, crispy onion and smoked sauce.
+            <br><br>
+            <strong>🇪🇸</strong> Chorizo artesanal, queso cheddar derretido, cebolla crispy y salsa ahumada.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 28,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 34,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 26,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRADAS & PORÇÕES 🍺 -->
+  <section class="section" id="starters">
+    <h2 class="section-title">ENTRADAS & PORÇÕES 🍺</h2>
+    <p class="section-desc">Compartilháveis perfeitos para acompanhar cerveja gelada e fumaça de churrasco.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Nachos+Fuego');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🍺 NACHOS FUEGO
+            <span>Veggie</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Nachos de milho, queijo derretido, jalapeño, guacamole e molho de fumaça.
+            <br><br>
+            <strong>🇺🇸</strong> Corn chips, melted cheese, jalapeño, guacamole and smoked sauce.
+            <br><br>
+            <strong>🇪🇸</strong> Nachos de maíz, queso derretido, jalapeño, guacamole y salsa ahumada.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 32,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 39,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 29,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVO FUEGO 🥩 -->
+  <section class="section" id="executive">
+    <h2 class="section-title">EXECUTIVO FUEGO 🥩</h2>
+    <p class="section-desc">Almoço rápido e premium, com cortes de carne, bowls e opções de balanceamento.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Executivo+Steak');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🥩 EXECUTIVO FILET
+            <span>Premium</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Bife de filet ao ponto, com arroz, legumes na brasa e molho de fumaça.
+            <br><br>
+            <strong>🇺🇸</strong> Medium‑rare filet, rice, grilled veggies and smoked sauce.
+            <br><br>
+            <strong>🇪🇸</strong> Filete a punto, arroz, verduras a la brasa y salsa ahumada.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 54,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 66,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 49,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARNES NA BRASA 🥩🔥 -->
+  <section class="section" id="meats">
+    <h2 class="section-title">CARNES NA BRASA 🥩🔥</h2>
+    <p class="section-desc">Carnes de primeira qualidade, curtidas e seladas na chama, com acompanhamentos artesanais.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Brisket+Smoke');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🥩🔥 BRISKET FUEGO
+            <span>Defumado</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Brisket defumado por 12h, fatiado na mesa, com molho de bourbon e fumaça.
+            <br><br>
+            <strong>🇺🇸</strong> 12‑hour smoked brisket, sliced tableside with bourbon and smoke sauce.
+            <br><br>
+            <strong>🇪🇸</strong> Brisket ahumado 12h, rebanado en mesa con salsa de bourbon y humo.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 89,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 109,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 79,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBREMESAS 🍍🔥 -->
+  <section class="section" id="desserts">
+    <h2 class="section-title">SOBREMESAS 🍍🔥</h2>
+    <p class="section-desc">Doces para o final do jantar, com toque de chama e fumaça.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Fire+Panna+Cotta');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🍍🔥 FIRE PANNA COTTA
+            <span>Flamejado</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Panna cotta cremosa com calda de caramelo e finalização com chama suave.
+            <br><br>
+            <strong>🇺🇸</strong> Creamy panna cotta with caramel sauce and flamed finish.
+            <br><br>
+            <strong>🇪🇸</strong> Panna cotta cremosa con salsa de caramelo y acabado flameado.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 28,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 34,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 26,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRINKS ASSINATURA 🥃 -->
+  <section class="section" id="drinks">
+    <h2 class="section-title">DRINKS ASSINATURA 🥃</h2>
+    <p class="section-desc">Cocktails performáticos, com chamas, fumaça e apresentação de bar.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Black+Ember+Drink');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🥃 BLACK EMBER
+            <span>Experiência</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> Bourbon, bitter de fumaça, xarope de madeira e finalização com chama na mesa.
+            <br><br>
+            <strong>🇺🇸</strong> Bourbon, smoked bitter, wood syrup and flamed tableside.
+            <br><br>
+            <strong>🇪🇸</strong> Bourbon, bitter ahumado, jarabe de madera y acabado flameado.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 36,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 45,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 32,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn" onclick="openWhatsApp()">WhatsApp</button>
+            <button class="card-btn main">Ver Reels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERVEJAS 🍺 -->
+  <section class="section" id="beers">
+    <h2 class="section-title">CERVEJAS 🍺</h2>
+    <p class="section-desc">Seleção de cervejas artesanais geladas, do Brasil e do mundo.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-media" style="background-image: url('https://placehold.co/400x200/1c1c1c/ffffff?text=Cerveja+IPAFuego');');"></div>
+        <div class="smoke-layer">
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            🍺 IPA FUEGO
+            <span>Artesanal</span>
+          </div>
+          <div class="card-text">
+            <strong>🇧🇷</strong> IPA com lúpulo brasileiro, amargor suave e toque cítrico.
+            <br><br>
+            <strong>🇺🇸</strong> Brazilian‑hopped IPA, balanced bitterness and citrus notes.
+            <br><br>
+            <strong>🇪🇸</strong> IPA con lúpulo brasileño, amargor equilibrado y notas cítricas.
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price-label">LOW SEASON 🌴</div>
+              <div class="card-price">R$ 18,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">HIGH SEASON ☀️</div>
+              <div class="card-price">R$ 24,00</div>
+            </div>
+            <div>
+              <div class="card-price-label">FUEGO LOCAL PASS 🔥</div>
+              <div class="card-price">R$ 16,00</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button
